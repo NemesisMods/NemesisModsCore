@@ -1,4 +1,4 @@
-export const APPS = ['lab', 'builder', 'arena'] as const
+export const APPS = ['home', 'lab', 'builder', 'arena'] as const
 export type App = (typeof APPS)[number]
 export type Origins = Record<App, string>
 

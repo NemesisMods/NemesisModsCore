@@ -9,7 +9,7 @@
 | Item | Function |
 |---|---|
 | `workspace/` | `@nemesismods/workspace` manages the character list, arena list, linked GameCube disc, and recomp port folder that ImperfectLab, Lab Builder and Arena Lab share in the browser (IndexedDB, plus a `BroadcastChannel` to tell other tabs) |
-| `site/` | Cloudflare Worker at `/`, and the router that sends `/lab/`, `/builder/` and `/arena/` to each tool's Worker |
+| `site/` | Cloudflare Worker at `/`, and the router that sends `/home/`, `/lab/`, `/builder/` and `/arena/` to each one's Worker |
 
 The tools themselves are stored in separate repos in the [NemesisMods org](https://github.com/NemesisMods).
 
@@ -26,7 +26,7 @@ npm run lint && npm test && npm run build
 cd site && npm run dev:suite
 ```
 
-This assumes you have the other tools beside this repo (`../ImperfectLab` relative to `NemesisModTools`, and `../LabBuilder`, `../ArenaLab`), or set `LAB_DIR`, `BUILDER_DIR` or `ARENA_DIR` to override. Runs at http://localhost:5180.
+This assumes you have the other tools beside this repo (`../ImperfectLab` relative to `NemesisModTools`, and `../LabBuilder`, `../ArenaLab`, `../NemesisMods-Home`), or set `LAB_DIR`, `BUILDER_DIR`, `ARENA_DIR` or `HOME_DIR` to override. Runs at http://localhost:5180.
 
 The shell, Lab Builder and Arena Lab follow the theme picked in ImperfectLab (View > Theme): each has a `public/theme-init.js` that reads ImperfectLab's saved choice.
 

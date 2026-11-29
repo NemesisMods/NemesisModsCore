@@ -5,6 +5,6 @@ export default defineConfig({
   server: {
     port: DEV_PORTS.site,
     strictPort: true,
-    proxy: Object.fromEntries(['lab', 'builder', 'arena'].map((app) => [`/${app}`, { target: `http://localhost:${DEV_PORTS[app]}`, ws: true }])),
+    proxy: Object.fromEntries(['home', 'lab', 'builder', 'arena'].map((app) => [`/${app}`, { target: `http://localhost:${DEV_PORTS[app]}`, ws: true }])),
   },
 })

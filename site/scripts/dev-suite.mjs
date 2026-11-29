@@ -4,6 +4,7 @@ import { DEV_PORTS } from './ports.mjs'
 
 const here = import.meta.dirname
 const dirs = {
+  home: process.env.HOME_DIR ?? resolve(here, '../../../NemesisMods-Home'),
   lab: process.env.LAB_DIR ?? resolve(here, '../../../../ImperfectLab'),
   builder: process.env.BUILDER_DIR ?? resolve(here, '../../../LabBuilder'),
   arena: process.env.ARENA_DIR ?? resolve(here, '../../../ArenaLab'),

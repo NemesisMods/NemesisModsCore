@@ -1,4 +1,5 @@
 const TABS = [
+  { id: 'home', label: 'Home' },
   { id: 'lab', label: 'ImperfectLab' },
   { id: 'arena', label: 'Arena Lab' },
   { id: 'builder', label: 'Lab Builder' },
@@ -37,7 +38,7 @@ function show() {
   TABS.forEach((t, i) => links[i].setAttribute('aria-selected', String(t.id === id)))
   ensureFrame(id, false)
   for (const [k, f] of frames) f.hidden = k !== id
-  document.title = `${TABS.find((t) => t.id === id)!.label} · NemesisMods`
+  document.title = id === 'home' ? 'NemesisMods' : `${TABS.find((t) => t.id === id)!.label} · NemesisMods`
 }
 
 addEventListener('hashchange', show)

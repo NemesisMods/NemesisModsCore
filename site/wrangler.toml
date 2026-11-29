@@ -11,6 +11,10 @@ binding = "ASSETS"
 
 # each tool's own Worker, in the same Cloudflare account
 [[services]]
+binding = "HOME"
+service = "nemesismods-home"
+
+[[services]]
 binding = "LAB"
 service = "nemesismods-imperfectlab"
 
