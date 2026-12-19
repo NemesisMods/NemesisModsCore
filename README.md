@@ -8,7 +8,7 @@
 
 | Item | Function |
 |---|---|
-| `workspace/` | `@nemesismods/workspace` manages the character list, arena list, linked GameCube disc, and recomp port folder that ImperfectLab, Lab Builder and Arena Lab share in the browser (IndexedDB, plus a `BroadcastChannel` to tell other tabs) |
+| `workspace/` | `@nemesismods/workspace` manages the character, arena and add-on lists, linked GameCube disc, and recomp port folder that ImperfectLab, Lab Builder and Arena Lab share in the browser (IndexedDB, plus a `BroadcastChannel` to tell other tabs), and reads arena and add-on packages |
 | `site/` | Cloudflare Worker at `/`, and the router that sends `/home/`, `/lab/`, `/builder/` and `/arena/` to each one's Worker |
 
 The tools themselves are stored in separate repos in the [NemesisMods org](https://github.com/NemesisMods).
@@ -34,6 +34,15 @@ The shell, Lab Builder and Arena Lab follow the theme picked in ImperfectLab (Vi
 ## Workspace
 
 Any changes to what is stored **must** bump `SCHEMA_VERSION`. A tool built against an older version then asks for a reload instead of misreading the data.
+
+### Packages
+
+`readArena`, `readAddon` and `readPackage` check an unzipped package and return it, or the list of problems. Callers unzip; pass `isStock` to refuse files that would replace the game disc.
+
+Both formats are a zip of `manifest.json` plus files at their `mods\` paths. The manifest has `format`, `version: 1`, a head object, and `files: [{path, size, sha256}]` listing every other member.
+
+- **`.imperfectarena`**: head `arena` with `internal_name`, `display_name`, `author`, `description`, `requires_turlin` and optional `addons` (ids it needs). Files go directly in `Bundles/`, `Levels/`, `Stages/`, `Misc/` or `Cutscenes/`. There's exactly one `Stages/<internal_name>.stage`; its `LOADSCREEN` is the internal name, and its `PREVIEW`, `LOADPIC` and `THUMB` are in the package. Every cutscene is named on an `INTRO`, `EXTRO` or `FAIL` line.
+- **`.imperfectaddon`**: head `addon` with `id` (lowercase), `display_name`, `author`, `description` and `requires_turlin`. Files are `turlin_*` at the top, `characters/zz_*.nsa`, or under `addons/<id>/`. Optional `joins` make files from the player's own disc: `{kind: "global_xpr", file}` adds pictures to `Bundles/global.xpr`; `{kind: "cut_patch", file}` applies `{name: {file, stock, result, hunks: [[offset, removed, hex]]}}` to cutscenes, checked by sha256.
 
 Publish:
 

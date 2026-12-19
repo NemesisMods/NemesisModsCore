@@ -1,16 +1,18 @@
+export * from './packages.js'
+
 // All tools share this IndexedDB database.
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 const DB = 'nemesismods'
 const LISTS = 'lists'
 const HANDLES = 'handles'
 const CHANNEL = 'nemesismods-workspace'
 
-export type ListKey = 'lab-characters' | 'builder-characters' | 'arenas'
+export type ListKey = 'lab-characters' | 'builder-characters' | 'arenas' | 'addons'
 export type HandleKey = 'gamecube-disc' | 'recomp-port'
 export type Key = ListKey | HandleKey
 
-// .imperfect or .imperfectarena files
+// .imperfect, .imperfectarena or .imperfectaddon files
 export interface Entry {
   id: string
   name: string
